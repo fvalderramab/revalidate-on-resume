@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A solo portfolio project that compares five ways to revalidate a pending human approval, set in Colombian payment reversals. Readers are hiring managers and engineers. `docs/ROADMAP.md` says which phase is active. Do not build ahead of it.
+A solo technical study, with a working end-to-end system, that compares five ways to revalidate a pending human approval, set in Colombian payment reversals. Readers are hiring managers and engineers. `docs/ROADMAP.md` says which phase is active. Do not build ahead of it.
 
 ## Invariants
 
@@ -18,13 +18,14 @@ Validity of the experiment:
 - Metrics come from our ledger and run table, never from Langfuse.
 - The base case is the unit of analysis. Repeated runs of one case are not independent. Zero failures in 60 cases means "below about 5%".
 - Always report both errors: money moved wrongly, and valid reversals denied, underpaid or late.
-- Report per scenario. Never average across scenarios.
+- Report per scenario, never as a plain average. Break-even points may weight scenarios, only by stated and varied change rates.
+- Pause length and change rate are parameters, not findings. Never write that real pauses are long.
 - Record with every run: model alias, listed version, `system_fingerprint`, date, thinking mode, seeds, strategy, policy version. `deepseek-flash` is a moving alias, and thinking is on unless disabled.
 - Nothing is tuned on the frozen test set.
 
 Honesty of the text:
 
-- Never claim a new mechanism. Commit-time revalidation is known; the README lists who did it first.
+- Never claim a new mechanism or a product need. V4 is a known idea; the contribution is the measured comparison.
 - No interviews have been done. Hypotheses are "supported by public sources" at most, never "validated with users".
 - Every factual claim in `docs/` has a link or is marked as an assumption. Do not invent sources, figures or quotes.
 - Consumer complaints are not evidence of analyst pain. Vendor figures are flagged as commercially interested.
@@ -35,15 +36,16 @@ Honesty of the text:
 Easy to get wrong, and they change the expected results:
 
 - A refund the merchant already made is not one of the decree's three objections. Only the 2025 draft adds it.
-- The 2025 draft was not in force when last checked (2026-12-23, see Q12 in the open questions). Label anything based on it as hypothetical.
-- The issuer checks the content of the notice. It does not judge whether the product was defective.
+- No issued version of the 2025 draft was found as of 2026-12-24. This is unconfirmed and must be rechecked before publication (Q12). Label anything based on it as hypothetical.
+- The analyst checks content, deadlines and prior refunds, never whether the product was defective. "New evidence" means new information about the request.
+- Only cases the fictional policy sends to human review are in scope.
 - The merchant's funds are checked once per request, at execution. That check cannot serve as an "undeclared" change.
 - Missing the 15-day term makes a payment late. It does not cancel the consumer's right.
 
 ## Where things live
 
 - `docs/adr/`: decisions. To change one, add a new record that replaces it.
-- `docs/open-questions.md`: what is undecided, with a leaning. Do not settle one silently in code.
+- `docs/open-questions.md`: what is undecided, with a leaning. Q13 can remove the LLM from intake. Do not settle one silently in code.
 - `docs/discovery/evidence-log.md`: sources, cited elsewhere by ID (E01, E02 and so on).
 - `private/`: gitignored background notes in Spanish. Input, not truth. Never quote or copy them into tracked files.
 
