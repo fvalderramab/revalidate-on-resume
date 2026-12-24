@@ -14,4 +14,4 @@ The fintech issues the payment instrument, a wallet or a card. Under the decree 
 
 - The issuer's ledger is ours, so writes to it can be conditional. The merchant's funds are at another institution ([ADR 0007](0007-conditional-writes.md)).
 - The e-commerce chamber says that in practice other participants execute the reversal ([E08](../discovery/evidence-log.md#e08)). The simulator therefore needs a separate acquirer service that can fail and change independently.
-- We found no public description of this analyst at a Colombian issuer. The role is an assumption until someone who does the job confirms it.
+- We found no public description of this analyst at a Colombian issuer. The role is an assumption, limited to cases that the fictional policy sends to review ([Q15](../open-questions.md#q15)).

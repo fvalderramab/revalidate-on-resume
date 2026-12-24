@@ -18,3 +18,4 @@ One short record per significant decision. A record is not edited to change its 
 | [0012](0012-base-case-and-two-sided-metrics.md) | The base case is the unit of analysis, and errors are measured both ways |
 | [0013](0013-post-first-preprint-open.md) | Publish a technical post first and keep a preprint possible |
 | [0014](0014-english-repo-synthetic-data.md) | English repository, synthetic data only |
+| [0015](0015-technical-study-with-working-system.md) | Run a technical study on a working end-to-end system |

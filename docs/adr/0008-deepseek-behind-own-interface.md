@@ -15,7 +15,7 @@ The LLM only extracts facts, so a cheap model is a reasonable start. Names, pric
 
 ## Decision
 
-- `deepseek-flash` for extraction. `deepseek-v4-pro` only as an ablation.
+- `deepseek-flash` for extraction, if the LLM passes [Q13](../open-questions.md#q13), and for V2. `deepseek-v4-pro` only as an ablation.
 - The client sits behind our own interface. No other module knows the provider.
 - [Thinking mode is on by default, at high effort](https://api-docs.deepseek.com/guides/thinking_mode). Every call sets it explicitly, and every run records it.
 

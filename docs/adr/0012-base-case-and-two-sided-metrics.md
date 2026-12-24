@@ -21,6 +21,7 @@ With zero failures observed, this is the most that can be claimed, at 95% confid
 - **The base case is the unit.** Repeated runs are summarized within each case, and intervals resample cases, not runs.
 - **Both errors are primary:** money moved that the applicable policy did not support, and valid reversals wrongly denied, underpaid or late.
 - Needless re-approvals, cost and latency are reported beside them, per scenario.
+- Break-even points are calculated from those results, over stated ranges of pause length and change rate ([Q14](../open-questions.md#q14)). They are conditional on assumptions and never presented as real-world rates.
 
 ## Consequences
 

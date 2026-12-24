@@ -25,4 +25,5 @@ V5 is a full variant, not an optional extra.
 - The strategies share one interface, and nothing else in the pipeline may differ between them.
 - V5 shows whether a coarse probe covers V4's blind spot, and at what price. One study hints that the price is high: with service-wide version counters, [all nine harmless cases were refused](https://arxiv.org/abs/2607.10487).
 - Whether V4 asks again on any change, or only when the proposal changes, is [open](../open-questions.md#q2).
+- V4 is not a new mechanism. The contribution is the measured comparison.
 - No phase depends on a particular strategy winning.
