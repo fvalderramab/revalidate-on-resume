@@ -35,7 +35,7 @@ Honesty of the text:
 Easy to get wrong, and they change the expected results:
 
 - A refund the merchant already made is not one of the decree's three objections. Only the 2025 draft adds it.
-- The 2025 draft is not in force. Label anything based on it as hypothetical.
+- The 2025 draft was not in force when last checked (2026-12-23, see Q12 in the open questions). Label anything based on it as hypothetical.
 - The issuer checks the content of the notice. It does not judge whether the product was defective.
 - The merchant's funds are checked once per request, at execution. That check cannot serve as an "undeclared" change.
 - Missing the 15-day term makes a payment late. It does not cancel the consumer's right.

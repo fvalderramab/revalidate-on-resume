@@ -16,4 +16,4 @@ Every strategy checks first and writes later. Something can change in between, h
 
 - "No money wrongly moved" can only be claimed up to the measured window.
 - The simulated services must accept idempotency keys. In one study, [offering a key on every write cut duplicates from 28% to 4%](https://arxiv.org/abs/2609.29095), while the agent framework barely mattered.
-- The merchant's funds are at another institution, and the decree allows one check per request (art. 2.2.2.51.8). The funds check therefore belongs to execution, not to any strategy ([Q8](../open-questions.md#q8)).
+- The merchant's funds are at another institution, and the decree places a single check per request at the moment of reversal (art. 2.2.2.51.8). How strategies that re-read every source should treat it is [open](../open-questions.md#q8).

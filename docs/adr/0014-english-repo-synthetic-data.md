@@ -4,7 +4,7 @@ Status: accepted, 2026-12-23
 
 ## Context
 
-The readers are international, while the law is Colombian and only its Spanish text is official. The repository is public, so nothing confidential may ever enter it.
+The readers are international, while the law is Colombian and only its Spanish text is official. The repository is meant to be read by anyone, so nothing confidential may ever enter it.
 
 ## Decision
 
