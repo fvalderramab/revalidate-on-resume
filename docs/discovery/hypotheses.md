@@ -1,15 +1,15 @@
 # Hypotheses
 
-Eight assumptions the project rests on, tested against public sources only. Nobody has been interviewed, so no hypothesis can score higher than "supported by public sources". IDs such as E05 point to the [evidence log](evidence-log.md).
+Eight starting assumptions, tested against public sources only. One was dropped as a result. Nobody has been interviewed, so no hypothesis can score higher than "supported by public sources". IDs such as E05 point to the [evidence log](evidence-log.md).
 
 | | Hypothesis | Status |
 |---|---|---|
 | [H1](#h1) | A merchant refund can land while a reversal is open and pay the consumer twice | **Supported by public sources.** How often is unknown |
-| [H2](#h2) | Enough time passes between approval and execution for the case to change | **Unsupported** |
-| [H3](#h3) | An issuer has a person approve a reversal before money moves | **Mixed** |
+| [H2](#h2) | Enough time passes between approval and execution for the case to change | **Unvalidated assumption.** Now a parameter |
+| [H3](#h3) | An issuer has a person approve a reversal before money moves | **Mixed.** Scoped to cases the fictional policy sends to review |
 | [H4](#h4) | Analysts spend more time collecting and checking information than deciding | **Partly supported**, outside Colombia only |
 | [H5](#h5) | Short legal deadlines cause errors at issuers | **Supported by public sources** for deadlines in the US. Unsupported for day counting and for Colombia |
-| [H6](#h6) | The issuer's analyst judges the merits of the claim | **Contradicted** under the Colombian rules |
+| [H6](#h6) | The issuer's analyst judges the merits of the claim | **Dropped.** Contradicted by the ministry |
 | [H7](#h7) | An LLM asked whether anything relevant changed will miss changes | **Mixed** |
 | [H8](#h8) | Asking for approval again too often makes people approve without reading | **Unsupported** here. By analogy only |
 
@@ -25,20 +25,22 @@ Eight assumptions the project rests on, tested against public sources only. Nobo
 
 - **For:** The participants have 15 business days to complete a reversal (E01), and the consumer regulator puts the whole procedure at about 20 business days (E09). The 2025 draft expects the parties to settle inside that window (E03). A former dispute lead at a European issuer describes cases piling up (E33).
 - **Against:** All of these measure the whole procedure. None measures the gap between a person approving and the money moving, and a backlog is time before the decision, not after it. The gap could be minutes.
-- **What would settle it:** Asking two or three analysts what happens after they press "approve". This is the most important gap in the discovery, because the experiment assumes long pauses.
+- **How the project treats it:** as an unvalidated assumption. Pause length and change rate are experiment parameters, and we report the break-even points ([Q14](../open-questions.md#q14)). No result will say that real pauses are long.
+- **What would settle it:** Asking analysts what happens after they press "approve". Nothing in the plan waits for that.
 
 <a id="h3"></a>
 ## H3. An issuer has a person approve a reversal before money moves
 
 - **For:** A US examiner suggests that experienced staff review disputes a second time (E18). Two job postings have the analyst decide the outcome or apply the credit (E16, E26).
 - **Against:** Issuers let small amounts through without working the case: under US$25–35 at small US institutions (E25), and at times under €15 at a European bank (E33). In Colombia the issuer's check is about form (E07), which is easier to automate. No source describes an approval step at a Colombian issuer.
+- **How the project treats it:** the study covers only cases that the fictional policy sends to human review ([Q15](../open-questions.md#q15)). It says nothing about how many real cases that would be.
 - **What would settle it:** The same interviews as H2, asking who approves and above what amount.
 
 <a id="h4"></a>
 ## H4. Analysts spend more time collecting and checking information than deciding
 
 - **For:** In a study of 23 institutions, intake often lacked data and the back office had to research again or call the customer (E23). One small bank typed in every disputed transaction by hand (E24). A posting centers the job on transaction research and phone calls (E26). A former issuer lead lists pulling data and reviewing evidence before deciding (E33).
-- **Against:** Nobody measured the split. Three of the four sources have a commercial interest, and all are from outside Colombia.
+- **Against:** Nobody measured the split. All four sources have a commercial interest and are from outside Colombia.
 - **What would settle it:** Timing a handful of cases, or asking analysts to walk through their last difficult one.
 
 <a id="h5"></a>
@@ -49,11 +51,11 @@ Eight assumptions the project rests on, tested against public sources only. Nobo
 - **What would settle it:** Examples of cases that were late because someone counted wrong.
 
 <a id="h6"></a>
-## H6. The issuer's analyst judges the merits of the claim
+## H6. The issuer's analyst judges the merits of the claim (dropped)
 
 - **For:** In card chargebacks the issuer does weigh the merchant's documents, and one Colombian acquirer presents both procedures under one heading (E15).
 - **Against:** For the legal reversal, the ministry says the issuer examines the minimum content of the notice and does not assess the grounds (E07). The issuers' association has argued the same since 2016 and adds that banks lack the competence to judge defects (E06, E12).
-- **Consequence:** The LLM should extract dates, ground, amount, transaction and proof of complaint. It should not help decide whether a product was really defective. If a web form captures those fields just as well, the LLM is not needed, and Phase 1 tests that.
+- **Decision:** dropped. The analyst checks the content of the request, the deadlines and any prior refund. "New evidence" now means new information about those, never proof about the product ([ADR 0002](../adr/0002-six-pause-scenarios.md)). Whether an LLM is needed for this is [Q13](../open-questions.md#q13).
 
 <a id="h7"></a>
 ## H7. An LLM asked whether anything relevant changed will miss changes
@@ -71,4 +73,4 @@ Eight assumptions the project rests on, tested against public sources only. Nobo
 
 ## What this means for the project
 
-H1 is solid. H2 and H3, which justify studying a long human pause, are not. H6 fails for the legal procedure and narrows what the LLM is for. The [roadmap](../ROADMAP.md#phase-0-discovery) turns this into a recommendation.
+H1 is solid and is the reason to go on. H2 becomes a parameter, H3 a scope limit, and H6 is gone. The project continues as a [technical study](../adr/0015-technical-study-with-working-system.md) with a working system, not as a product.

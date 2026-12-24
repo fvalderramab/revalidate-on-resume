@@ -69,15 +69,17 @@ These are two procedures that can cover the same purchase. The reversal is a leg
 
 ## Proposed process
 
-This is a design, not something that exists. The language model only extracts. Code decides and executes, and a person approves.
+This is a design, not something that exists. The language model only extracts. Code applies the policy and executes, and a person approves. Whether the first step needs an LLM at all is [open](../open-questions.md#q13).
 
 ```mermaid
 flowchart TD
     N["Notice and attachments arrive"] --> X["LLM extracts facts with citations"]
     X --> V{"Code: complete and supported by the text?"}
     V -- No --> H["Analyst handles the case by hand"]
-    V -- Yes --> P["Code applies a dated policy version"]
-    P --> F["Code freezes the proposal and records what it depended on"]
+    V -- Yes --> P["Code applies a dated policy version and looks for prior refunds"]
+    P --> Q{"Does the fictional policy require review?"}
+    Q -- No --> O["Outside this study"]
+    Q -- Yes --> F["Code freezes the proposal and records what it depended on"]
     F --> W["Analyst approves, edits or rejects"]
     W -- Rejects --> Z["Close and notify"]
     W -- Edits --> P
@@ -90,12 +92,12 @@ flowchart TD
 
 | Step | Who does it now (assumed) | Who would do it |
 |---|---|---|
-| Read the notice and find dates, ground, amount and transaction | Analyst | LLM, with a citation for each fact |
-| Check completeness, deadlines and amount | Analyst | Code, with a versioned policy |
+| Read the notice and find dates, ground, amount and transaction | Analyst | LLM, with a citation for each fact, or a form plus rules if the LLM does not earn its place |
+| Check content, deadlines and prior refunds | Analyst | Code, with a versioned policy. The analyst reviews the result |
 | Decide | Analyst | Analyst, on a prepared proposal |
 | Notice that the case changed after the decision | Nobody, or by chance | One of the five strategies being compared |
 | Move the money | Issuer and other participants | Code, once per approval |
 
-**The pause** runs from freezing the proposal to executing it. This is where the experiment changes the world.
+**The pause** runs from freezing the proposal to executing it. This is where the experiment changes the world. Its real length is unknown, so it is a parameter ([Q14](../open-questions.md#q14)).
 
 **The window that remains** runs from the end of revalidation to the write. Inside the issuer's own ledger, a conditional write can close it. When the money moves at another institution, it stays open, so it has to be documented and measured ([ADR 0007](../adr/0007-conditional-writes.md)).
